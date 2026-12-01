@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
+import { IUser } from "../types/profile.types";
 
-const UserSchema = new mongoose.Schema(
+const UserSchema = new mongoose.Schema<IUser>(
   {
     fullName: {
       type: String,
@@ -14,11 +15,6 @@ const UserSchema = new mongoose.Schema(
       required: true,
       lowercase: true
     },
-    // type: {
-    //   type: String,
-    //   enum: ["google", "email"],
-    //   default: "email"
-    // },
     password: {
       type: String,
       required: true,

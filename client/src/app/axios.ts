@@ -1,3 +1,8 @@
+import {
+  getItemFromLocalStorage,
+  removeItemFromLocalStorage,
+  setAuthUser
+} from "@/utils/localStorage";
 import axios, { type InternalAxiosRequestConfig } from "axios";
 
 // Extend Axios config to track retried requests
@@ -43,21 +48,19 @@ const getAccessToken = (): string | null => {
 
 // Update access token while preserving other user details
 const updateAccessToken = (token: string) => {
-  const item = localStorage.getItem("user");
-  const user = item ? JSON.parse(item) : {};
+  const user = getItemFromLocalStorage("user");
 
-  localStorage.setItem(
-    "user",
-    JSON.stringify({
+  if (user) {
+    setAuthUser({
       ...user,
       token
-    })
-  );
+    });
+  }
 };
 
 // Clear authentication
 const clearAuth = () => {
-  localStorage.removeItem("user");
+  removeItemFromLocalStorage("user");
   window.location.assign("/");
 };
 
